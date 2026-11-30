@@ -1,0 +1,2 @@
+import {NextRequest,NextResponse} from 'next/server';import {serverClient} from '../../../lib/server';
+export async function GET(req:NextRequest){const code=req.nextUrl.searchParams.get('code');const client=await serverClient();if(code&&client){const {error}=await client.auth.exchangeCodeForSession(code);if(!error)return NextResponse.redirect(new URL('/',req.url));}return NextResponse.redirect(new URL('/?auth=failed',req.url));}
